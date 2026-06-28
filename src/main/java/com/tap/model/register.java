@@ -1,0 +1,61 @@
+package com.tap.model;
+
+public class register {
+	
+	
+	private String name;
+	private String email;
+	private String password;
+	private int userId;
+	public register(int userId,
+            String name,
+            String email,
+            String password) {
+
+this.userId = userId;
+this.name = name;
+this.email = email;
+this.password = password;
+}
+	public register(String name,
+            String email,
+            String password) {
+
+this.name = name;
+this.email = email;
+this.password = password;
+}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	public int getUserId() {
+	    return userId;
+	}
+
+	public void setUserId(int userId) {
+	    this.userId = userId;
+	}
+	
+	@Override
+	public String toString() {
+		return "register [name=" + name + ", email=" + email + ", password=" + password + "]";
+	}
+	
+	
+
+}
