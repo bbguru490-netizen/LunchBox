@@ -46,7 +46,7 @@ public class loginDAOIMPL implements loginDAO {
                     DBConnection.getConnection();
 
             String sql =
-                "SELECT * FROM register WHERE Email=? AND Password=?";
+            	    "SELECT * FROM register WHERE email=? AND password=?";
 
             PreparedStatement pstmt =
                     con.prepareStatement(sql);
@@ -57,17 +57,17 @@ public class loginDAOIMPL implements loginDAO {
             ResultSet rs =
                     pstmt.executeQuery();
 
-            if(rs.next()) {
+            if (rs.next()) {
 
-                user = new register(
-                        rs.getString("Name"),
-                        rs.getString("Email"),
-                        rs.getString("Password")
-                );
+            	user = new register(
+            	        rs.getInt("id"),
+            	        rs.getString("name"),
+            	        rs.getString("email"),
+            	        rs.getString("password")
+            	);
             }
 
-        }
-        catch(Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
 

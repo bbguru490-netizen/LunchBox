@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.tap.DAOIMPL.orderDAOIMPL;
 import com.tap.model.Order;
+import com.tap.model.register;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,11 +20,25 @@ public class myOrdersServlet extends HttpServlet {
             HttpServletResponse resp)
             throws ServletException, IOException {
 
+        HttpSession session =
+                req.getSession();
+
+        register user =
+                (register) session.getAttribute("user");
+
+        if (user == null) {
+            resp.sendRedirect("login.jsp");
+            return;
+        }
+
+        int userId =
+                user.getUserId();
+
         orderDAOIMPL dao =
                 new orderDAOIMPL();
 
         List<Order> orders =
-                dao.getAllOrders();
+                dao.getOrdersByUserId(userId);
 
         req.setAttribute(
                 "orders",
@@ -32,5 +47,6 @@ public class myOrdersServlet extends HttpServlet {
         req.getRequestDispatcher(
                 "myOrders.jsp")
                 .forward(req, resp);
+//        System.out.println("Logged User ID = " + userId);
     }
 }
